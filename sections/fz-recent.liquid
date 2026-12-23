@@ -3,5 +3,5 @@
   <div class="fzs-rail" data-sw data-d="{{ section.settings.per_row }}" data-m="{{ section.settings.per_row_mobile }}"></div>
 </div>
 {% schema %}
-{"name":"Forecast recently seen","settings":[{"type":"text","id":"heading","label":"Title"},{"type":"range","id":"per_row","label":"Products per row (computer)","min":2,"max":6,"step":1,"default":4},{"type":"range","id":"per_row_mobile","label":"Products per row (phone)","min":1,"max":2,"step":1,"default":1}],"presets":[{"name":"Forecast recently seen"}]}
+{"name":"Forecast recently seen","settings":[{"type":"text","id":"heading","label":"Title"},{"type":"range","id":"per_row","label":"Products per row (computer)","min":2,"max":6,"step":1,"default":4},{"type":"select","id":"per_row_mobile","label":"Products per row (phone)","options":[{"value":"1","label":"1"},{"value":"2","label":"2"}],"default":"1"}],"presets":[{"name":"Forecast recently seen"}]}
 {% endschema %}

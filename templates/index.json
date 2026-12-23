@@ -129,7 +129,7 @@
         "key": "new",
         "limit": 12,
         "per_row": 4,
-        "per_row_mobile": 1
+        "per_row_mobile": "1"
       }
     },
     "split": {
