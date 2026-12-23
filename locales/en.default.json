@@ -701,5 +701,131 @@
     "depts": {
       "h": "Other departments"
     }
+  },
+  "fzp": {
+    "a_words": {
+      "h": "Ordinary things, picked with care, priced in pounds.",
+      "p": "Forecast is a home and life shop. Here is how we think about it."
+    },
+    "a_count": {
+      "h": "The shop in three numbers",
+      "p": "Counted from the shelves as they stand today.",
+      "i1t": "products on the shelves",
+      "i2t": "departments to walk through",
+      "i3t": "languages, English and Arabic"
+    },
+    "a_line": {
+      "h": "How something gets on the shelf",
+      "p": "Four simple questions, asked in order.",
+      "i1t": "Would we use it?",
+      "i1p": "If it does not earn a place at home, it does not earn one here.",
+      "i2t": "Is it clear what it is?",
+      "i2p": "A plain name, a real photo and a price you can read.",
+      "i3t": "Does it fit a department?",
+      "i3p": "Each thing should be easy to find where you expect it.",
+      "i4t": "Is the price fair to show?",
+      "i4p": "Prices are shown in Egyptian pounds before you reach the bag."
+    },
+    "a_sticky": {
+      "h": "What we care about",
+      "p": "Three ideas behind every page.",
+      "i1t": "Show it large",
+      "i1p": "You should see the thing before you read about it.",
+      "i2t": "Keep it short",
+      "i2p": "A few honest words beat a long sales speech.",
+      "i3t": "Make it easy",
+      "i3p": "Add to your bag and keep looking, without losing your place."
+    },
+    "a_band": {
+      "h": "Made for the everyday",
+      "p": "The things you reach for on a normal Tuesday matter most."
+    },
+    "a_zig": {
+      "h": "Room by room",
+      "p": "The shop is laid out the way a home is.",
+      "i1t": "By the door",
+      "i1p": "Bags, layers and the small things you grab on the way out.",
+      "i2t": "In the kitchen",
+      "i2p": "Tools for cooking, serving and putting away.",
+      "i3t": "At the end of the day",
+      "i3p": "Care, rest and a little light."
+    },
+    "a_ribbon": {
+      "h": "Words we shop by",
+      "p": "Useful|Clear|Fair|Calm|Everyday|Home"
+    },
+    "a_rows": {
+      "h": "What you can expect",
+      "p": "Simple things, done the same way each time.",
+      "i1t": "Prices in EGP",
+      "i1p": "Every product shows its price in Egyptian pounds.",
+      "i2t": "Two languages",
+      "i2p": "Switch between English and Arabic from any page.",
+      "i3t": "Easy filters",
+      "i3p": "Narrow a department down to what you actually want.",
+      "i4t": "A real reply",
+      "i4p": "Write to us on the contact page and tell us what you need."
+    },
+    "a_letter": {
+      "h": "A short note",
+      "p": "Thank you for stopping by. Look around slowly, save what you like, and tell us what is missing. A good shop keeps learning from the people who use it."
+    },
+    "a_cta": {
+      "h": "Ready to look around?",
+      "p": "Every department, one tap away."
+    },
+    "c_desk": {
+      "h": "Tell us what you need",
+      "p": "A question about a product, an order or anything else. Write it here."
+    },
+    "c_ch": {
+      "h": "What is it about?",
+      "p": "Pick the closest one and it takes you to the form.",
+      "i1t": "A product",
+      "i1p": "Size, material, use or stock.",
+      "i2t": "An order",
+      "i2p": "Something you bought or want to change.",
+      "i3t": "An idea",
+      "i3p": "Tell us what you wish we sold."
+    },
+    "c_line": {
+      "h": "After you press send",
+      "p": "Here is what happens to your message.",
+      "i1t": "It reaches the shop",
+      "i1p": "Your name, email and message arrive together.",
+      "i2t": "Someone reads it",
+      "i2p": "We check the product or order you mentioned.",
+      "i3t": "We reply by email",
+      "i3p": "So keep an eye on the address you typed."
+    },
+    "c_rows": {
+      "h": "Before you write",
+      "p": "A few things that help us answer faster.",
+      "i1t": "Name the product",
+      "i1p": "Copy its name from the product page.",
+      "i2t": "Add your order number",
+      "i2p": "If it is about something you already bought.",
+      "i3t": "Say what you expected",
+      "i3p": "It helps us see what went differently."
+    },
+    "c_cta": {
+      "h": "Still browsing?",
+      "p": "Your next favourite thing may be one page away."
+    },
+    "shop": "Shop all",
+    "form": {
+      "name": "Your name",
+      "email": "Email",
+      "msg": "Message",
+      "send": "Send message",
+      "ok": "Thank you. Your message has been sent."
+    }
+  },
+  "fzf": {
+    "h": "Find the next thing you will use every day",
+    "contact": "Contact us",
+    "pages": "Explore",
+    "help": "Help",
+    "top": "Back to top"
   }
 }

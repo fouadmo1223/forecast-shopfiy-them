@@ -91,11 +91,10 @@
   var came = null, OPEN = 'inset(0% 0% 0% 0% round 0% 0% 0% 0%)';
   try { came = sessionStorage.getItem('fc-pass'); sessionStorage.removeItem('fc-pass'); } catch (e) {}
   if (came !== null) {
-    var el = cover(came);
-    el.querySelectorAll('.fc-cut>span').forEach(function (s) { s.style.transition = 'none'; s.style.transform = 'none'; });
+    /* the loader already showed on the way out, so arriving only lifts a plain curtain */
+    var el = doc.createElement('div'); el.className = 'fc-pass'; el.setAttribute('aria-hidden', 'true'); doc.body.appendChild(el);
     doc.documentElement.removeAttribute('data-fc-pass');
-    el.querySelector('.fc-pm').animate([{ translate: '0 0', opacity: 1 }, { translate: '0 -50px', opacity: 0 }], { duration: 380, delay: 80, easing: INOUT, fill: 'forwards' });
-    el.animate([{ clipPath: OPEN }, { clipPath: 'inset(0% 0% 100% 0% round 0% 0% 50% 50%)' }], { duration: 720, delay: 220, easing: INOUT, fill: 'forwards' }).onfinish = function () { el.remove(); };
+    el.animate([{ clipPath: OPEN }, { clipPath: 'inset(0% 0% 100% 0% round 0% 0% 50% 50%)' }], { duration: 620, delay: 60, easing: INOUT, fill: 'forwards' }).onfinish = function () { el.remove(); };
   } else { doc.documentElement.removeAttribute('data-fc-pass'); }
   addEventListener('pageshow', function (e) { if (e.persisted) uncover(); });
   doc.addEventListener('click', function (e) {

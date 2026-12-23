@@ -1,0 +1,89 @@
+{%- liquid
+  assign s = section.settings
+  assign k = 'fzp.' | append: s.set | append: '.'
+  assign key = k | append: 'h'
+  assign dh = key | t
+  assign key = k | append: 'p'
+  assign dp = key | t
+  assign title = s.heading | default: dh
+  assign text = s.text | default: dp
+  assign c = collections[s.collection] | default: s.collection
+  if c == blank or c.products.size == 0
+    assign c = collections.all
+  endif
+  assign count = s.count
+  if section.blocks.size > 0
+    assign count = section.blocks.size
+  endif
+  assign main_img = s.image | default: c.products[0].featured_image
+  assign link = s.link | default: routes.all_products_collection_url
+-%}
+{%- case s.layout -%}
+{%- when 'words' -%}
+  {%- assign w = title | split: ' ' -%}
+  <div class="fc fz fzp fzp-words" data-p><h2 style="--n:{{ w.size }}">{% for x in w %}<span style="--k:{{ forloop.index0 }}">{{ x }}</span> {% endfor %}</h2><p data-r>{{ text }}</p></div>
+{%- when 'count' -%}
+  {%- assign depts = 0 -%}{%- for l in linklists['forecast-menu'].links -%}{%- if l.type == 'collection_link' -%}{%- assign depts = depts | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  <div class="fc fz fzp fzp-tint fzp-count"><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><ul>
+    {%- for i in (1..3) -%}{%- case i -%}{%- when 1 -%}{%- assign n = collections.all.all_products_count -%}{%- when 2 -%}{%- assign n = depts -%}{%- else -%}{%- assign n = 2 -%}{%- endcase -%}{%- assign key = k | append: 'i' | append: i | append: 't' -%}<li data-r style="--i:{{ i }}"><b data-count="{{ n }}">{{ n }}</b>{{ key | t }}</li>{%- endfor -%}
+  </ul></div>
+{%- when 'line' -%}
+  <div class="fc fz fzp fzp-line" data-p><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><ol>
+    {%- for i in (1..count) -%}{%- assign b = section.blocks[forloop.index0] -%}{%- assign kt = k | append: 'i' | append: i | append: 't' -%}{%- assign kp = k | append: 'i' | append: i | append: 'p' -%}{%- assign t1 = kt | t -%}{%- assign t2 = kp | t -%}
+    <li data-r><em>{{ i }}</em><div><h3>{{ b.settings.heading | default: t1 }}</h3><p>{{ b.settings.text | default: t2 }}</p></div></li>{%- endfor -%}
+  </ol></div>
+{%- when 'sticky' -%}
+  <div class="fc fz fzp fzp-sticky"><h2 data-r>{{ title }}</h2><p data-r style="margin-bottom:40px">{{ text }}</p>
+    {%- for i in (1..count) -%}{%- assign b = section.blocks[forloop.index0] -%}{%- assign kt = k | append: 'i' | append: i | append: 't' -%}{%- assign kp = k | append: 'i' | append: i | append: 'p' -%}{%- assign t1 = kt | t -%}{%- assign t2 = kp | t -%}{%- assign img = b.settings.image | default: c.products[i].featured_image -%}
+    <article class="fzp-card" style="--i:{{ forloop.index0 }}"><div><h3>{{ b.settings.heading | default: t1 }}</h3><p>{{ b.settings.text | default: t2 }}</p></div><div class="fzp-img">{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 860px) 100vw, 45vw' %}</div></article>{%- endfor -%}
+  </div>
+{%- when 'band' -%}
+  <div class="fc fz fzp fzp-band" data-p><div class="fzp-img">{% render 'fz-img', image: main_img, alt: '', sizes: '100vw' %}</div><div><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p></div></div>
+{%- when 'zig' -%}
+  <div class="fc fz fzp fzp-zig"><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p>
+    {%- for i in (1..count) -%}{%- assign b = section.blocks[forloop.index0] -%}{%- assign kt = k | append: 'i' | append: i | append: 't' -%}{%- assign kp = k | append: 'i' | append: i | append: 'p' -%}{%- assign t1 = kt | t -%}{%- assign t2 = kp | t -%}{%- assign n = i | plus: 4 -%}{%- assign img = b.settings.image | default: c.products[n].featured_image -%}
+    <article><div class="fzp-img" data-r="img">{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 860px) 100vw, 45vw' %}</div><div data-r><h3>{{ b.settings.heading | default: t1 }}</h3><p>{{ b.settings.text | default: t2 }}</p></div></article>{%- endfor -%}
+  </div>
+{%- when 'ribbon' -%}
+  {%- assign w = text | split: '|' -%}
+  <div class="fc fz fzp fzp-dark fzp-ribbon"><div><h2 data-r>{{ title }}</h2></div>{% for r in (1..2) %}<div class="fzp-rib" aria-hidden="{% if r == 2 %}true{% else %}false{% endif %}">{% for d in (1..2) %}<div>{% for x in w %}<span>{{ x }}</span>{% endfor %}</div>{% endfor %}</div>{% endfor %}</div>
+{%- when 'rows' -%}
+  <div class="fc fz fzp fzp-dark fzp-rows"><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><ul>
+    {%- for i in (1..count) -%}{%- assign b = section.blocks[forloop.index0] -%}{%- assign kt = k | append: 'i' | append: i | append: 't' -%}{%- assign kp = k | append: 'i' | append: i | append: 'p' -%}{%- assign t1 = kt | t -%}{%- assign t2 = kp | t -%}
+    <li data-r><h3>{{ b.settings.heading | default: t1 }}</h3><p>{{ b.settings.text | default: t2 }}</p></li>{%- endfor -%}
+  </ul></div>
+{%- when 'letter' -%}
+  <div class="fc fz fzp fzp-tint fzp-letter"><div class="fzp-note" data-r><h2>{{ title }}</h2><p>{{ text }}</p></div><div class="fzp-img" data-r="img">{% render 'fz-img', image: main_img, alt: '', sizes: '(max-width: 860px) 100vw, 40vw' %}</div></div>
+{%- when 'channels' -%}
+  <div class="fc fz fzp"><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><div class="fzp-channels">
+    {%- for i in (1..count) -%}{%- assign b = section.blocks[forloop.index0] -%}{%- assign kt = k | append: 'i' | append: i | append: 't' -%}{%- assign kp = k | append: 'i' | append: i | append: 'p' -%}{%- assign t1 = kt | t -%}{%- assign t2 = kp | t -%}{%- assign n = i | plus: 8 -%}{%- assign img = b.settings.image | default: c.products[n].featured_image -%}
+    <a class="fzp-ch" data-r style="--i:{{ forloop.index0 }}" href="{{ b.settings.link | default: '#fzp-form' }}"><div class="fzp-img">{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 860px) 100vw, 33vw' %}</div><h3>{{ b.settings.heading | default: t1 }}</h3><p>{{ b.settings.text | default: t2 }}</p></a>{%- endfor -%}
+  </div></div>
+{%- when 'desk' -%}
+  <div class="fc fz fzp fzp-tint fzp-desk" id="fzp-form"><div><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><div class="fzp-img" data-r="img">{% render 'fz-img', image: main_img, alt: '', sizes: '(max-width: 860px) 100vw, 40vw' %}</div></div>
+    {%- form 'contact', class: 'fzp-form' -%}
+      {%- if form.posted_successfully? -%}<p class="fzp-ok" role="status">{{ 'fzp.form.ok' | t }}</p>{%- endif -%}
+      {%- if form.errors -%}<p role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <label>{{ 'fzp.form.name' | t }}<input type="text" name="contact[name]" autocomplete="name" required></label>
+      <label>{{ 'fzp.form.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required></label>
+      <label class="wide">{{ 'fzp.form.msg' | t }}<textarea name="contact[body]" required></textarea></label>
+      <button type="submit" class="fzp-btn">{{ 'fzp.form.send' | t }}</button>
+    {%- endform -%}
+  </div>
+{%- else -%}
+  <div class="fc fz fzp fzp-cta"><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><a class="fzp-orb" data-r href="{{ link }}">{% assign bl = 'fzp.shop' | t %}{{ s.button | default: bl }}</a></div>
+{%- endcase -%}
+{% schema %}
+{"name":"Forecast page block","settings":[
+{"type":"select","id":"layout","label":"Layout","default":"cta","options":[{"value":"words","label":"Big words"},{"value":"count","label":"Numbers"},{"value":"line","label":"Timeline"},{"value":"sticky","label":"Stacked cards"},{"value":"band","label":"Full image"},{"value":"zig","label":"Image and text rows"},{"value":"ribbon","label":"Moving words"},{"value":"rows","label":"List rows"},{"value":"letter","label":"Note"},{"value":"channels","label":"Image cards"},{"value":"desk","label":"Contact form"},{"value":"cta","label":"Big button"}]},
+{"type":"select","id":"set","label":"Starting text","default":"a_cta","options":[{"value":"a_words","label":"About 1"},{"value":"a_count","label":"About 2"},{"value":"a_line","label":"About 3"},{"value":"a_sticky","label":"About 4"},{"value":"a_band","label":"About 5"},{"value":"a_zig","label":"About 6"},{"value":"a_ribbon","label":"About 7"},{"value":"a_rows","label":"About 8"},{"value":"a_letter","label":"About 9"},{"value":"a_cta","label":"About 10"},{"value":"c_desk","label":"Contact 1"},{"value":"c_ch","label":"Contact 2"},{"value":"c_line","label":"Contact 3"},{"value":"c_rows","label":"Contact 4"},{"value":"c_cta","label":"Contact 5"}]},
+{"type":"textarea","id":"heading","label":"Title"},
+{"type":"textarea","id":"text","label":"Description","info":"For moving words, separate them with |"},
+{"type":"image_picker","id":"image","label":"Large image"},
+{"type":"collection","id":"collection","label":"Images from collection"},
+{"type":"range","id":"count","label":"Items","min":2,"max":4,"step":1,"default":3},
+{"type":"text","id":"button","label":"Button label"},
+{"type":"url","id":"link","label":"Button link"}],
+"blocks":[{"type":"item","name":"Item","settings":[{"type":"text","id":"heading","label":"Title"},{"type":"textarea","id":"text","label":"Description"},{"type":"image_picker","id":"image","label":"Large image"},{"type":"url","id":"link","label":"Link"}]}],"max_blocks":4,
+"presets":[{"name":"Forecast page block"}]}
+{% endschema %}

@@ -127,7 +127,9 @@
       "settings": {
         "collection": "home",
         "key": "new",
-        "limit": 4
+        "limit": 12,
+        "per_row": 4,
+        "per_row_mobile": 1
       }
     },
     "split": {

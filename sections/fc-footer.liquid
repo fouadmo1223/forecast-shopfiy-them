@@ -1,9 +1,16 @@
-<div class="fc fc-dark"><div class="fc-w fc-foot">
-  <div><p class="fc-logo">{{ shop.name }}</p><p>{{ 'fc.footer.about' | t }}</p></div>
-  <nav>{% for l in section.settings.menu.links %}<p><a href="{{ l.url }}">{{ l.title }}</a></p>{% endfor %}</nav>
-  <nav>{% for p in shop.policies %}<p><a href="{{ p.url }}">{{ p.title }}</a></p>{% endfor %}</nav>
-  <div><p>{{ 'fc.footer.pay' | t }}</p><p>© {{ 'now' | date: '%Y' }} {{ shop.name }}</p></div>
-</div></div>
+{%- assign s = section.settings -%}
+{%- assign h = 'fzf.h' | t -%}
+<div class="fc fzf">
+  <div class="fzf-top"><h2>{{ s.heading | default: h }}</h2><p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:0"><a class="fzp-btn" href="{{ routes.all_products_collection_url }}">{{ 'fzp.shop' | t }}</a><a class="fzp-btn" style="background:#ffffff1f" href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">{{ 'fzf.contact' | t }}</a></p></div>
+  <div class="fzf-tiles">{% assign n = 0 %}{% for l in s.menu.links %}{% if l.type == 'collection_link' and n < 4 %}{% assign img = l.object.image | default: l.object.products.first.featured_image %}{% if img %}{% assign n = n | plus: 1 %}<a href="{{ l.url }}">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}<span>{{ l.title }}</span></a>{% endif %}{% endif %}{% endfor %}</div>
+  <div class="fzf-cols">
+    <div><h3>{{ shop.name }}</h3><p>{{ 'fc.footer.about' | t }}</p><p>{{ 'fc.footer.pay' | t }}</p></div>
+    <nav><h3>{{ 'fzf.pages' | t }}</h3><ul>{% for l in s.menu.links %}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{% endfor %}</ul></nav>
+    <nav>{% if shop.policies.size > 0 %}<h3>{{ 'fzf.help' | t }}</h3><ul>{% for p in shop.policies %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>{% endif %}</nav>
+  </div>
+  <div class="fzw-mark" aria-hidden="true">{{ s.wordmark | default: 'Forecast' }}</div>
+  <div class="fzf-end"><span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span><button type="button" data-top>{{ 'fzf.top' | t }} ↑</button></div>
+</div>
 {% schema %}
-{"name":"Forecast footer","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"}]}
+{"name":"Forecast footer","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},{"type":"textarea","id":"heading","label":"Title"},{"type":"text","id":"wordmark","label":"Large word"}]}
 {% endschema %}

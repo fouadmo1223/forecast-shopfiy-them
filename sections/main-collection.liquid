@@ -53,13 +53,10 @@
         results_size: collection.products_count
       %}
 
-      {% assign products_per_page = 24 %}
-
-      {% if section.settings.enable_infinite_scroll == false %}
-        {% assign products_per_page = section.settings.products_per_page %}
-      {% endif %}
+      {% assign products_per_page = 10 %}
 
       {% paginate collection.products by products_per_page %}
+        <span hidden data-fz-total="{{ paginate.items }}"></span>
         {% capture children %}
           {% for product in collection.products %}
             <li

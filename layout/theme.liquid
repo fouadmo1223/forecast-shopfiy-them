@@ -29,9 +29,13 @@
     {{ 'fx.css' | asset_url | stylesheet_tag }}
     {{ 'fz.css' | asset_url | stylesheet_tag }}
     {{ 'fz2.css' | asset_url | stylesheet_tag }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    {{ 'fz3.css' | asset_url | stylesheet_tag }}
     <script>window.fzText={added:{{ 'fz.added' | t | json }},failed:{{ 'fz.failed' | t | json }},view:{{ 'fz.seebag' | t | json }}};</script>
     <script src="{{ 'fz.js' | asset_url }}" defer></script>
     <script src="{{ 'fz2.js' | asset_url }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="{{ 'fz3.js' | asset_url }}" defer></script>
     <script>try{if(sessionStorage.getItem('fc-pass')!==null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.setAttribute('data-fc-pass','');setTimeout(function(){h.removeAttribute('data-fc-pass')},3000)}}catch(e){}</script>
     <script src="{{ 'fc-motion.js' | asset_url }}" defer></script>
     <script src="{{ 'fc-scroll.js' | asset_url }}" defer></script>

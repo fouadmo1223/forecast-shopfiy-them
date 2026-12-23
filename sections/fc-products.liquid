@@ -2,7 +2,7 @@
 {% assign k = 'fc.' | append: section.settings.key %}{% assign hk = k | append: '_title' %}
 <div class="fc fz fz-pad">
   <div class="fz-head"><h2 data-r>{{ hk | t }}</h2>{% if c %}<p data-r style="--i:1"><a class="fz-btn fz-line" href="{{ c.url }}">{{ 'fc.all' | t }}</a></p>{% endif %}</div>
-  <div class="fz-bento">
+  <div class="fz-bento" data-sw data-d="{{ section.settings.per_row }}" data-m="{{ section.settings.per_row_mobile }}">
     {% for p in c.products limit: section.settings.limit %}
     <article class="fz-item" data-r style="--i:{{ forloop.index0 }}">
       <a href="{{ p.url }}" aria-label="{{ p.title | escape }}">{% render 'fz-img', image: p.featured_image, alt: p.title, sizes: '(max-width: 749px) 50vw, 40vw' %}{% if p.images[1] %}{{ p.images[1] | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'fx-alt', alt: '' }}{% endif %}</a>
@@ -12,5 +12,5 @@
   </div>
 </div>
 {% schema %}
-{"name":"Forecast products","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"select","id":"key","label":"Style","default":"new","options":[{"value":"week","label":"Five-day pick"},{"value":"new","label":"New arrivals"},{"value":"rising","label":"Rising fastest"},{"value":"jet","label":"Recommended"}]},{"type":"range","id":"limit","label":"Products","min":2,"max":10,"step":1,"default":5},{"type":"checkbox","id":"dark","label":"Dark background","default":false}],"presets":[{"name":"Forecast products"}]}
+{"name":"Forecast products","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"select","id":"key","label":"Style","default":"new","options":[{"value":"week","label":"Five-day pick"},{"value":"new","label":"New arrivals"},{"value":"rising","label":"Rising fastest"},{"value":"jet","label":"Recommended"}]},{"type":"range","id":"limit","label":"Products","min":2,"max":16,"step":1,"default":5},{"type":"checkbox","id":"dark","label":"Dark background","default":false},{"type":"range","id":"per_row","label":"Products per row (computer)","min":2,"max":6,"step":1,"default":4},{"type":"range","id":"per_row_mobile","label":"Products per row (phone)","min":1,"max":2,"step":1,"default":1}],"presets":[{"name":"Forecast products"}]}
 {% endschema %}

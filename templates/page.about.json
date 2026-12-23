@@ -1,18 +1,106 @@
 {
   "sections": {
-    "main": {
-      "type": "fc-about",
-      "settings": {}
-    },
-    "cover": {
-      "type": "fc-cover",
+    "words": {
+      "type": "fz-page",
       "settings": {
-        "collection": "home"
+        "layout": "words",
+        "set": "a_words",
+        "collection": "home",
+        "count": 3
+      }
+    },
+    "count": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "count",
+        "set": "a_count",
+        "collection": "home",
+        "count": 3
+      }
+    },
+    "line": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "line",
+        "set": "a_line",
+        "collection": "home",
+        "count": 4
+      }
+    },
+    "sticky": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "sticky",
+        "set": "a_sticky",
+        "collection": "tech",
+        "count": 3
+      }
+    },
+    "band": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "band",
+        "set": "a_band",
+        "collection": "kitchen",
+        "count": 3
+      }
+    },
+    "zig": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "zig",
+        "set": "a_zig",
+        "collection": "fashion",
+        "count": 3
+      }
+    },
+    "ribbon": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "ribbon",
+        "set": "a_ribbon",
+        "collection": "home",
+        "count": 3
+      }
+    },
+    "rows": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "rows",
+        "set": "a_rows",
+        "collection": "home",
+        "count": 4
+      }
+    },
+    "letter": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "letter",
+        "set": "a_letter",
+        "collection": "beauty",
+        "count": 3
+      }
+    },
+    "cta": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "cta",
+        "set": "a_cta",
+        "collection": "home",
+        "count": 3
       }
     }
   },
   "order": [
-    "cover",
-    "main"
+    "words",
+    "count",
+    "line",
+    "sticky",
+    "band",
+    "zig",
+    "ribbon",
+    "rows",
+    "letter",
+    "cta"
   ]
 }

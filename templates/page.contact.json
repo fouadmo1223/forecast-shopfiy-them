@@ -1,18 +1,56 @@
 {
   "sections": {
-    "main": {
-      "type": "fc-contact",
-      "settings": {}
-    },
-    "cover": {
-      "type": "fc-cover",
+    "desk": {
+      "type": "fz-page",
       "settings": {
-        "collection": "fashion"
+        "layout": "desk",
+        "set": "c_desk",
+        "collection": "home",
+        "count": 3
+      }
+    },
+    "channels": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "channels",
+        "set": "c_ch",
+        "collection": "fashion",
+        "count": 3
+      }
+    },
+    "line": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "line",
+        "set": "c_line",
+        "collection": "home",
+        "count": 3
+      }
+    },
+    "rows": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "rows",
+        "set": "c_rows",
+        "collection": "home",
+        "count": 3
+      }
+    },
+    "cta": {
+      "type": "fz-page",
+      "settings": {
+        "layout": "cta",
+        "set": "c_cta",
+        "collection": "home",
+        "count": 3
       }
     }
   },
   "order": [
-    "cover",
-    "main"
+    "desk",
+    "channels",
+    "line",
+    "rows",
+    "cta"
   ]
 }
