@@ -63,3 +63,11 @@
     m.addEventListener('pointermove', function (e) { var r = m.getBoundingClientRect(); m.style.setProperty('--mx', (e.clientX - r.left) + 'px'); m.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 })();
+/* step line: runs to the last number once the steps are on screen */
+[].forEach.call(document.querySelectorAll('.fzp-line ol'), function (ol) {
+  if (!window.IntersectionObserver) return ol.classList.add('is-run');
+  var io = new IntersectionObserver(function (l) {
+    if (l[0].isIntersecting) { ol.classList.add('is-run'); io.disconnect(); }
+  }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
+  io.observe(ol);
+});
