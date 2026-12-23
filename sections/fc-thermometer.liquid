@@ -1,0 +1,19 @@
+<div class="fc"><div class="fc-w" data-fc-root data-limit="5">
+  <span class="fc-k">{{ 'fc.budget.kicker' | t }}</span><h2>{{ 'fc.budget.title' | t }}</h2>
+  <div class="fc-row" style="margin-bottom:24px">
+    {% assign ranges = 'price:0:500;price:500:1000;price:1000:2500;price:2500:9999999' | split: ';' %}
+    {% for r in ranges %}{% assign n = 'fc.budget.r' | append: forloop.index %}<button type="button" class="fc-chip" data-fc-filter="{{ r }}" aria-pressed="{{ forloop.first }}">{{ n | t }}</button>{% endfor %}
+  </div>
+  <div class="fc-grid">
+    {% assign n1 = 0 %}{% assign n2 = 0 %}{% assign n3 = 0 %}{% assign n4 = 0 %}
+    {% for product in section.settings.collection.products limit: 50 %}
+      {% assign keep = false %}{% assign pr = product.price | divided_by: 100 %}
+      {% if pr < 500 and n1 < 5 %}{% assign n1 = n1 | plus: 1 %}{% assign keep = true %}{% elsif pr >= 500 and pr < 1000 and n2 < 5 %}{% assign n2 = n2 | plus: 1 %}{% assign keep = true %}{% elsif pr >= 1000 and pr < 2500 and n3 < 5 %}{% assign n3 = n3 | plus: 1 %}{% assign keep = true %}{% elsif pr >= 2500 and n4 < 5 %}{% assign n4 = n4 | plus: 1 %}{% assign keep = true %}{% endif %}
+      {% if keep %}{% render 'fc-card', product: product %}{% endif %}
+    {% endfor %}
+  </div>
+  <script>document.currentScript.parentNode.querySelectorAll('[data-price]').forEach(function(c){c.hidden=+c.dataset.price>=500})</script>
+</div></div>
+{% schema %}
+{"name":"Price thermometer","settings":[{"type":"collection","id":"collection","label":"Collection","info":"Uses the first 50 products."}],"presets":[{"name":"Price thermometer"}]}
+{% endschema %}

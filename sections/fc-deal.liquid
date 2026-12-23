@@ -1,0 +1,18 @@
+{% assign p = section.settings.product %}
+{% if p != blank %}
+<div class="fc" id="storm"><div class="fc-w"><div class="fc-dark" style="border-radius:28px;overflow:hidden">
+  <div class="fc-hazard"></div>
+  <div class="fc-2" style="padding:clamp(22px,4vw,50px)">
+    <a class="fc-ph" style="max-width:340px;width:100%;margin:auto;border-radius:50%" href="{{ p.url }}">{{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}</a>
+    <div>
+      <span class="fc-k">⚠ {{ 'fc.deal.kicker' | t }}</span><h2>{{ p.title }}</h2>
+      <p><b style="font-size:38px">{{ p.price | money }}</b> {% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money }}</s>{% endif %}</p>
+      {% if section.settings.ends != blank %}<div class="fc-clock" data-fc-end="{{ section.settings.ends }}"><div><b>00</b>{{ 'fc.deal.h' | t }}</div><div><b>00</b>{{ 'fc.deal.m' | t }}</div><div><b>00</b>{{ 'fc.deal.s' | t }}</div></div>{% endif %}
+      <a class="fc-btn" href="{{ p.url }}">{{ 'fc.deal.cta' | t }}</a>
+    </div>
+  </div>
+</div></div></div>
+{% endif %}
+{% schema %}
+{"name":"Storm deal","settings":[{"type":"product","id":"product","label":"Deal product"},{"type":"text","id":"ends","label":"Ends at","info":"Example: 2027-01-15T23:59:00+02:00. Leave empty to hide the countdown."}],"presets":[{"name":"Storm deal"}]}
+{% endschema %}

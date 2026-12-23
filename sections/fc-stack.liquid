@@ -1,0 +1,20 @@
+<div class="fc"><div class="fc-w fc-stack">
+  <span class="fc-k">{{ 'fc.stack.kicker' | t }}</span><h2>{{ 'fc.stack.title' | t }}</h2>
+  {% for b in section.blocks %}{% assign c = b.settings.collection %}{% if c != blank %}
+    <div class="fc-pane" style="--i:{{ forloop.index0 }}" {{ b.shopify_attributes }}><div class="fc-pane-in">
+      <div class="fc-pane-text">
+        <span class="fc-pane-n">{{ forloop.index }} / {{ forloop.length }}</span>
+        <h3>{{ c.title }}</h3>
+        <a class="fc-pane-go" href="{{ c.url }}">{{ 'fc.stack.cta' | t }}</a>
+      </div>
+      <div class="fc-fan">
+        {% for product in c.products limit: 3 %}{% if product.featured_image %}
+          <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,600', sizes: '(max-width: 700px) 30vw, 260px', alt: product.title }}</a>
+        {% endif %}{% endfor %}
+      </div>
+    </div></div>
+  {% endif %}{% endfor %}
+</div></div>
+{% schema %}
+{"name":"Stacked departments","settings":[],"max_blocks":8,"blocks":[{"type":"dept","name":"Department","settings":[{"type":"collection","id":"collection","label":"Collection"}]}],"presets":[{"name":"Stacked departments"}]}
+{% endschema %}

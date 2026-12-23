@@ -1,0 +1,1 @@
+{% if image %}{{ image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '400,700,1000,1400,1800', sizes: sizes, alt: alt }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}

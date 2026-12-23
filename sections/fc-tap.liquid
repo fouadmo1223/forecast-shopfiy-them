@@ -1,0 +1,59 @@
+{{ 'fc-tap.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'fc-tap.js' | asset_url }}" defer></script>
+{% liquid
+  assign p = section.settings.product
+  if p == blank
+    assign p = collections.all.products.first
+  endif
+%}
+<div class="fc fc-tap">
+  <div class="fc-stage">
+    <div class="fc-scene s1"><b class="fc-no" aria-hidden="true">01</b><div class="fc-in-scene">
+      <div class="fc-copy"><span class="fc-k">{{ 'fc.tap.k' | t }}</span><p class="fc-t">{{ 'fc.tap.t1' | t }}</p><p class="fc-s">{{ 'fc.tap.p1' | t }}</p></div>
+      <div class="fc-art"><div class="fc-exhibit">
+        {% if p.featured_image %}{{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,800', sizes: '(max-width: 860px) 60vw, 420px', alt: p.title }}{% endif %}
+        <div class="fc-tag"><b>{{ p.title }}</b><span>{{ p.price | money }}</span></div>
+      </div></div>
+      <button type="button" class="fc-door d1" data-door data-next><span>{{ 'fc.add' | t }}</span><i aria-hidden="true"></i></button>
+    </div></div>
+    <div class="fc-scene s2"><b class="fc-no" aria-hidden="true">02</b><div class="fc-in-scene">
+      <div class="fc-copy"><p class="fc-t">{{ 'fc.tap.t2' | t }}</p><p class="fc-s">{{ 'fc.tap.p2' | t }}</p></div>
+      <div class="fc-art"><div class="fc-panel">
+        <div class="fc-ph-head"><b>{{ 'fc.tap.bag' | t }}</b><span>1</span></div>
+        <div class="fc-line">{% if p.featured_image %}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{% endif %}<div><b>{{ p.title }}</b><span>{{ p.price | money }}</span></div><em aria-hidden="true">− 1 +</em></div>
+        <div class="fc-sum"><span>{{ 'fc.tap.total' | t }}</span><b>{{ p.price | money }}</b></div>
+      </div></div>
+      <button type="button" class="fc-door d2" data-door data-next><span>{{ 'fc.tap.total' | t }} · {{ p.price | money }}</span></button>
+    </div></div>
+    <div class="fc-scene s3"><b class="fc-no" aria-hidden="true">03</b><div class="fc-in-scene">
+      <div class="fc-copy"><p class="fc-t">{{ 'fc.tap.t3' | t }}</p><p class="fc-s">{{ 'fc.tap.p3' | t }}</p></div>
+      <div class="fc-art"><div class="fc-receipt">
+        <div class="fc-brand">{{ shop.name }}</div>
+        <div class="fc-row2"><span>{{ p.title }} × 1</span><span>{{ p.price | money }}</span></div>
+        <div class="fc-grand"><span>{{ 'fc.tap.total' | t }}</span><b>{{ p.price | money }}</b></div>
+        <i class="fc-bars" aria-hidden="true"></i>
+      </div></div>
+      <button type="button" class="fc-door d3" data-door data-next><span>{{ 'fc.tap.go' | t }}</span></button>
+    </div></div>
+    <div class="fc-scene s4"><b class="fc-no" aria-hidden="true">04</b><div class="fc-in-scene">
+      <div class="fc-copy"><p class="fc-t">{{ 'fc.tap.t4' | t }}</p><p class="fc-s">{{ 'fc.tap.p4' | t }}</p></div>
+      <div class="fc-art"><div class="fc-panel fc-form" aria-hidden="true">
+        <div class="fc-steps"><i></i><i></i><i></i></div>
+        <u></u><div class="fc-two"><u></u><u></u></div><u></u>
+        <s class="on"></s><s></s>
+      </div></div>
+      <button type="button" class="fc-door d4" data-door data-next><span>✓ {{ 'fc.tap.done' | t }}</span></button>
+    </div></div>
+    <div class="fc-scene s5"><b class="fc-no" aria-hidden="true">05</b><div class="fc-in-scene">
+      <div class="fc-wallrow">
+        {% for q in collections.all.products limit: 5 %}{% if q.featured_image %}<a href="{{ q.url }}" aria-label="{{ q.title | escape }}">{{ q.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250,500', sizes: '(max-width: 860px) 30vw, 220px', alt: q.title }}</a>{% endif %}{% endfor %}
+      </div>
+      <p class="fc-t">{{ 'fc.tap.t5' | t }}</p><p class="fc-s">{{ 'fc.tap.p5' | t }}</p>
+      <a class="fc-btn" href="{{ routes.all_products_collection_url }}">{{ 'fc.tap.shop' | t }}</a>
+    </div></div>
+    <span class="fc-clock" aria-hidden="true">0.00 s</span>
+  </div>
+</div>
+{% schema %}
+{"name":"Forecast zoom tap","settings":[{"type":"product","id":"product","label":"Product in the story"}],"presets":[{"name":"Forecast zoom tap"}]}
+{% endschema %}

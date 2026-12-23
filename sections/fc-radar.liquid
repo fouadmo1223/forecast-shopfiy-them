@@ -1,0 +1,15 @@
+<div class="fc fc-dark"><div class="fc-w fc-2">
+  <div class="fc-radar"><div class="fc-sweep"></div>
+    {% assign pos = '22,48;14,20;34,66;48,28;62,56;74,32;70,70;40,12' | split: ';' %}
+    {% for b in section.blocks limit: 8 %}{% assign p = pos[forloop.index0] | split: ',' %}{% assign c = b.settings.collection %}
+      <a href="{{ c.url }}" style="top:{{ p[0] }}%;left:{{ p[1] }}%" aria-label="{{ c.title }}" {{ b.shopify_attributes }}><i></i><span>{{ c.title }}</span></a>
+    {% endfor %}
+  </div>
+  <div>
+    <span class="fc-k">{{ 'fc.radar.kicker' | t }}</span><h2>{{ 'fc.radar.title' | t }}</h2><p>{{ 'fc.radar.text' | t }}</p>
+    <div class="fc-list">{% for b in section.blocks %}<a href="{{ b.settings.collection.url }}">{{ b.settings.collection.title }}</a>{% endfor %}</div>
+  </div>
+</div></div>
+{% schema %}
+{"name":"Department radar","max_blocks":8,"blocks":[{"type":"dept","name":"Department","settings":[{"type":"collection","id":"collection","label":"Collection"}]}],"presets":[{"name":"Department radar"}]}
+{% endschema %}

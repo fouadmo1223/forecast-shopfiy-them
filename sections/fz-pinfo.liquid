@@ -1,0 +1,16 @@
+{% if product %}{% assign s = section.settings %}{% assign img = s.image | default: product.images[1] | default: product.featured_image %}
+<div class="fc fz fz-faq fz-pad">
+  <div class="fz-side" data-r="img">{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 749px) 100vw, 50vw' %}<div class="fz-head">{% assign h = 'fzs.info.h' | t %}<h2>{{ s.heading | default: h }}</h2></div></div>
+  <div>
+    <p data-r><span class="fzs-chip">{% if product.available %}{{ 'fzs.info.instock' | t }}{% else %}{{ 'fc.soldout' | t }}{% endif %}</span></p>
+    <br>
+    {% assign dt = 'fzs.info.dt' | t %}{% assign ct = 'fzs.info.ct' | t %}{% assign ot = 'fzs.info.ot' | t %}
+    <details data-r open><summary>{{ 'fzs.info.d' | t }}</summary><div>{{ s.delivery | default: dt }}</div></details>
+    <details data-r style="--i:1"><summary>{{ 'fzs.info.o' | t }}</summary><div>{{ s.order | default: ot }}</div></details>
+    <details data-r style="--i:2"><summary>{{ 'fzs.info.c' | t }}</summary><div>{{ s.contact | default: ct }} <a href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}"><u>{{ 'fzs.info.link' | t }}</u></a></div></details>
+    <div class="fz-acts"><button type="button" class="fz-btn fz-light" data-fzs-copy="{{ 'fzs.info.copied' | t }}">{{ 'fzs.info.copy' | t }}</button></div>
+  </div>
+</div>{% endif %}
+{% schema %}
+{"name":"Forecast good to know","settings":[{"type":"text","id":"heading","label":"Title"},{"type":"image_picker","id":"image","label":"Image"},{"type":"textarea","id":"delivery","label":"Delivery text"},{"type":"textarea","id":"order","label":"How to order text"},{"type":"textarea","id":"contact","label":"Questions text"}]}
+{% endschema %}

@@ -1,0 +1,9 @@
+<div class="fc"><div class="fc-w" style="max-width:900px">
+  <span class="fc-k">{{ 'fc.about.kicker' | t }}</span><h1>{{ 'fc.about.title' | t }}</h1>
+  <p style="font-size:20px">{{ 'fc.about.lead' | t }}</p>
+  {% if section.settings.story != blank %}{{ section.settings.story }}{% else %}<p>{{ 'fc.about.story' | t }}</p>{% endif %}
+  <a class="fc-btn" href="{{ routes.all_products_collection_url }}">{{ 'fc.hero.shop' | t }}</a>
+</div></div>
+{% schema %}
+{"name":"Forecast about","settings":[{"type":"richtext","id":"story","label":"Your story"}],"presets":[{"name":"Forecast about"}]}
+{% endschema %}

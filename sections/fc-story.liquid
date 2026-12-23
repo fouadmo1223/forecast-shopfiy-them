@@ -1,0 +1,43 @@
+<div class="fc fx-story" style="--n:{{ section.blocks.size }}">
+<div class="fx-stage">
+  {% for b in section.blocks %}
+    {% assign c = collections[b.settings.collection] | default: b.settings.collection %}
+    {% assign p = all_products[b.settings.product] | default: b.settings.product %}
+    {% if p.id == blank %}{% assign p = c.products.first %}{% endif %}
+    {% assign img = b.settings.image | default: p.featured_image %}
+    <article class="fx-chapter{% if b.settings.image %} is-full{% endif %}" {{ b.shopify_attributes }}>
+      <picture class="fx-shot">
+        {% if b.settings.mobile_image %}<source media="(max-width: 749px)" srcset="{{ b.settings.mobile_image | image_url: width: 900 }}">{% endif %}
+        {% if img %}{{ img | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '700,1100,1600,2400', sizes: '(max-width: 749px) 100vw, 60vw', alt: p.title }}{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endif %}
+      </picture>
+      <div class="fx-say">
+        <h2>{{ b.settings.heading | default: p.title }}</h2>
+        {% if p.id != blank %}
+          <span class="fx-price">{{ p.price | money }}</span>
+          <div class="fc-row">
+            {% if p.available %}<button type="button" class="fc-btn" data-door data-fx-add="{{ p.selected_or_first_available_variant.id }}">{{ 'fc.add' | t }}</button>{% else %}<button type="button" class="fc-btn" disabled>{{ 'fc.soldout' | t }}</button>{% endif %}
+            <a class="fc-btn fx-line" href="{{ routes.cart_url }}" data-fx-bag hidden>{{ 'fc.tap.bag' | t }}</a>
+            <a class="fx-link" href="{{ p.url }}">{{ 'fz.view' | t }}</a>
+          </div>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>
+</div>
+<script src="{{ 'fx.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Forecast big screens",
+  "settings": [],
+  "blocks": [{ "type": "chapter", "name": "Chapter", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Large image (fills the screen)" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "collection", "id": "collection", "label": "Or first product of collection" }
+  ] }],
+  "max_blocks": 6,
+  "presets": [{ "name": "Forecast big screens", "blocks": [{ "type": "chapter" }, { "type": "chapter" }] }]
+}
+{% endschema %}

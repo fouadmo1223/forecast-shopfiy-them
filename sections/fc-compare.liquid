@@ -1,0 +1,16 @@
+<div class="fc"><div class="fc-w">
+  <span class="fc-k">{{ 'fc.compare.kicker' | t }}</span><h2>{{ 'fc.compare.title' | t }}</h2>
+  <div class="fc-2" style="align-items:stretch">
+    {% for product in section.settings.collection.products limit: 2 %}
+      <div class="fc-card">
+        <a class="fc-ph" style="max-width:320px;margin:auto;width:100%" href="{{ product.url }}">{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}</a>
+        <h3>{{ product.title }}</h3><span class="fc-price">{{ product.price | money }}</span>
+        <p>{{ product.description | strip_html | truncatewords: 30 }}</p>
+        <a class="fc-btn" href="{{ product.url }}">{{ 'fc.compare.cta' | t }}</a>
+      </div>
+    {% endfor %}
+  </div>
+</div></div>
+{% schema %}
+{"name":"Compare two","settings":[{"type":"collection","id":"collection","label":"Collection","info":"Compares its first two products."}],"presets":[{"name":"Compare two"}]}
+{% endschema %}

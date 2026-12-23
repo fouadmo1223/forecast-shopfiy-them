@@ -1,0 +1,7 @@
+{% assign s = section.settings %}
+{% assign c = collections[s.collection] | default: s.collection %}
+{% if c.products.size == 0 or c == blank %}{% assign c = collections.all %}{% endif %}
+<div class="fc fz fz-grow" data-pin>{% assign b = section.blocks[0] %}{% assign p = c.products[0] %}{% assign img = b.settings.image | default: p.featured_image %}<div class="fz-pin"><div class="fz-frame">{% render 'fz-img', image: img, alt: p.title, sizes: '100vw' %}</div><div class="fz-say"><h2>{{ s.heading | default: p.title }}</h2><p>{{ s.text | default: p.description | strip_html | truncatewords: 26 }}</p><div class="fz-acts"><a class="fz-btn fz-line" href="{{ b.settings.link | default: p.url }}">{{ 'fz.view' | t }}</a>{% if p.available %}<button type="button" class="fz-btn" data-fz-add="{{ p.selected_or_first_available_variant.id }}">{{ 'fc.add' | t }}</button>{% endif %}</div></div></div></div>
+{% schema %}
+{"name": "Forecast growing image", "settings": [{"type": "text", "id": "heading", "label": "Title"}, {"type": "textarea", "id": "text", "label": "Description"}, {"type": "collection", "id": "collection", "label": "Products from collection"}], "presets": [{"name": "Forecast growing image"}], "blocks": [{"type": "item", "name": "Image", "settings": [{"type": "image_picker", "id": "image", "label": "Large image"}, {"type": "text", "id": "heading", "label": "Title"}, {"type": "textarea", "id": "text", "label": "Description"}, {"type": "url", "id": "link", "label": "Link"}]}], "max_blocks": 1}
+{% endschema %}

@@ -1,0 +1,9 @@
+<div class="fc fc-dark"><div class="fc-w fc-foot">
+  <div><p class="fc-logo">{{ shop.name }}</p><p>{{ 'fc.footer.about' | t }}</p></div>
+  <nav>{% for l in section.settings.menu.links %}<p><a href="{{ l.url }}">{{ l.title }}</a></p>{% endfor %}</nav>
+  <nav>{% for p in shop.policies %}<p><a href="{{ p.url }}">{{ p.title }}</a></p>{% endfor %}</nav>
+  <div><p>{{ 'fc.footer.pay' | t }}</p><p>© {{ 'now' | date: '%Y' }} {{ shop.name }}</p></div>
+</div></div>
+{% schema %}
+{"name":"Forecast footer","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"}]}
+{% endschema %}

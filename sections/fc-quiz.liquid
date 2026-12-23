@@ -1,0 +1,18 @@
+<div class="fc fc-dark"><div class="fc-w" data-fc-root data-limit="4">
+  <span class="fc-k">{{ 'fc.quiz.kicker' | t }}</span><h2>{{ 'fc.quiz.title' | t }}</h2>
+  <p>{{ 'fc.quiz.who' | t }}</p>
+  <div class="fc-row">{% for b in section.blocks %}<button type="button" class="fc-chip" data-fc-group="who" data-fc-filter="dept:{{ b.settings.collection.handle }}" aria-pressed="{{ forloop.first }}">{{ b.settings.collection.title }}</button>{% endfor %}</div>
+  <p style="margin-top:18px">{{ 'fc.quiz.budget' | t }}</p>
+  <div class="fc-row" style="margin-bottom:24px">
+    <button type="button" class="fc-chip" data-fc-group="budget" data-fc-filter="price:0:9999999" aria-pressed="true">{{ 'fc.quiz.any' | t }}</button>
+    <button type="button" class="fc-chip" data-fc-group="budget" data-fc-filter="price:0:1000" aria-pressed="false">{{ 'fc.quiz.low' | t }}</button>
+    <button type="button" class="fc-chip" data-fc-group="budget" data-fc-filter="price:1000:9999999" aria-pressed="false">{{ 'fc.quiz.high' | t }}</button>
+  </div>
+  <div class="fc-grid">
+    {% for b in section.blocks %}{% for product in b.settings.collection.products limit: 8 %}{% render 'fc-card', product: product, dept: b.settings.collection.handle %}{% endfor %}{% endfor %}
+  </div>
+  <script>(function(){var r=document.currentScript.parentNode,f=r.querySelector('[data-fc-group=who]'),n=0;if(!f)return;var d=f.dataset.fcFilter.split(':')[1];r.querySelectorAll('[data-price]').forEach(function(c){c.hidden=c.dataset.dept!==d||n>=4;if(!c.hidden)n++})})()</script>
+</div></div>
+{% schema %}
+{"name":"Gift barometer","max_blocks":6,"blocks":[{"type":"dept","name":"Department","settings":[{"type":"collection","id":"collection","label":"Collection"}]}],"presets":[{"name":"Gift barometer"}]}
+{% endschema %}

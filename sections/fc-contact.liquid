@@ -1,0 +1,15 @@
+<div class="fc"><div class="fc-w" style="max-width:720px">
+  <span class="fc-k">{{ 'fc.contact.kicker' | t }}</span><h1>{{ 'fc.contact.title' | t }}</h1><p>{{ 'fc.contact.text' | t }}</p>
+  {% form 'contact' %}
+    {% if form.posted_successfully? %}<p role="status" class="fc-note">{{ 'fc.contact.done' | t }}</p>{% endif %}
+    {{ form.errors | default_errors }}
+    <p><label>{{ 'fc.contact.name' | t }}<input class="fc-input" name="contact[name]" autocomplete="name"></label></p>
+    <p><label>{{ 'fc.contact.email' | t }}<input class="fc-input" type="email" name="contact[email]" autocomplete="email" required></label></p>
+    <p><label>{{ 'fc.contact.phone' | t }}<input class="fc-input" type="tel" name="contact[phone]" autocomplete="tel"></label></p>
+    <p><label>{{ 'fc.contact.message' | t }}<textarea class="fc-input" name="contact[body]" rows="6" required></textarea></label></p>
+    <button class="fc-btn" type="submit">{{ 'fc.contact.send' | t }}</button>
+  {% endform %}
+</div></div>
+{% schema %}
+{"name":"Forecast contact","settings":[],"presets":[{"name":"Forecast contact"}]}
+{% endschema %}

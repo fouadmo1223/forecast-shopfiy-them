@@ -1,0 +1,7 @@
+<div class="fc fz fz-pad fzs-recent" data-skip="{{ product.handle }}" hidden>
+  <div class="fz-head">{% assign h = 'fzs.recent.h' | t %}<h2>{{ section.settings.heading | default: h }}</h2><p><button type="button" class="fz-btn fz-line" data-fzs-clear>{{ 'fzs.recent.clear' | t }}</button></p></div>
+  <div class="fzs-rail"></div>
+</div>
+{% schema %}
+{"name":"Forecast recently seen","settings":[{"type":"text","id":"heading","label":"Title"}],"presets":[{"name":"Forecast recently seen"}]}
+{% endschema %}

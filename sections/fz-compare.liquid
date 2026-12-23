@@ -1,0 +1,7 @@
+{% assign s = section.settings %}
+{% assign c = collections[s.collection] | default: s.collection %}
+{% if c.products.size == 0 or c == blank %}{% assign c = collections.all %}{% endif %}
+<div class="fc fz fz-compare fz-pad"><div class="fz-head">{% assign dh = 'fz.compare.h' | t %}{% assign dp = 'fz.compare.p' | t %}<h2 data-r>{{ s.heading | default: dh }}</h2><p data-r style="--i:1">{{ s.text | default: dp }}</p></div>{% assign a = s.image_a | default: c.products[0].featured_image %}{% assign z = s.image_b | default: c.products[1].featured_image %}<div class="fz-slide" data-r="img">{% render 'fz-img', image: z, alt: c.products[1].title, sizes: '100vw' %}<div class="fz-top">{% render 'fz-img', image: a, alt: c.products[0].title, sizes: '100vw' %}</div><i></i><input type="range" min="0" max="100" value="50" aria-label="{{ 'fz.compare.h' | t }}"></div></div>
+{% schema %}
+{"name": "Forecast compare slider", "settings": [{"type": "text", "id": "heading", "label": "Title"}, {"type": "textarea", "id": "text", "label": "Description"}, {"type": "collection", "id": "collection", "label": "Products from collection"}, {"type": "image_picker", "id": "image_a", "label": "First image"}, {"type": "image_picker", "id": "image_b", "label": "Second image"}], "presets": [{"name": "Forecast compare slider"}]}
+{% endschema %}

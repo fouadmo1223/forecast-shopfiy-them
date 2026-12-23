@@ -1,0 +1,10 @@
+{% assign s = section.settings %}{% assign img = s.image | default: collections.home.products[1].featured_image %}
+<div class="fc fz fz-faq fz-pad">
+  <div class="fz-side" data-r="img">{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 749px) 100vw, 50vw' %}<div class="fz-head"><h2>{{ 'fc.faq.title' | t }}</h2></div></div>
+  <div>{% for i in (1..4) %}{% assign q = 'fc.faq.q' | append: i %}{% assign a = 'fc.faq.a' | append: i %}
+    <div data-r style="--i:{{ i }}"><details name="fz-faq"><summary><small>0{{ i }}</small>{{ q | t }}</summary><div>{{ a | t }}</div></details></div>{% endfor %}
+  </div>
+</div>
+{% schema %}
+{"name":"Forecast FAQ","settings":[{"type":"image_picker","id":"image","label":"Side image"}],"presets":[{"name":"Forecast FAQ"}]}
+{% endschema %}

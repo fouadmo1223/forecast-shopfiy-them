@@ -1,0 +1,247 @@
+{
+  "sections": {
+    "hero": {
+      "type": "fc-hero",
+      "settings": {
+        "collection": "home"
+      }
+    },
+    "tiles": {
+      "type": "fc-tiles",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "dept",
+          "settings": {
+            "collection": "home"
+          }
+        },
+        "b2": {
+          "type": "dept",
+          "settings": {
+            "collection": "fashion"
+          }
+        },
+        "b3": {
+          "type": "dept",
+          "settings": {
+            "collection": "tech"
+          }
+        },
+        "b4": {
+          "type": "dept",
+          "settings": {
+            "collection": "beauty"
+          }
+        },
+        "b5": {
+          "type": "dept",
+          "settings": {
+            "collection": "kitchen"
+          }
+        },
+        "b6": {
+          "type": "dept",
+          "settings": {
+            "collection": "kids"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "week": {
+      "type": "fc-week",
+      "settings": {
+        "collection": "tech"
+      }
+    },
+    "grow": {
+      "type": "fz-grow",
+      "settings": {
+        "collection": "beauty"
+      }
+    },
+    "story": {
+      "type": "fc-story",
+      "settings": {},
+      "blocks": {
+        "a": {
+          "type": "chapter",
+          "settings": {
+            "collection": "beauty"
+          }
+        },
+        "b": {
+          "type": "chapter",
+          "settings": {
+            "collection": "kitchen"
+          }
+        },
+        "c": {
+          "type": "chapter",
+          "settings": {
+            "collection": "tech"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "drift": {
+      "type": "fz-drift",
+      "settings": {
+        "collection": "all"
+      }
+    },
+    "front": {
+      "type": "fc-banner",
+      "settings": {
+        "key": "front",
+        "collection": "fashion"
+      }
+    },
+    "track": {
+      "type": "fz-track",
+      "settings": {
+        "collection": "home"
+      }
+    },
+    "deck": {
+      "type": "fz-deck",
+      "settings": {
+        "collection": "fashion"
+      }
+    },
+    "new": {
+      "type": "fc-products",
+      "settings": {
+        "collection": "home",
+        "key": "new",
+        "limit": 4
+      }
+    },
+    "split": {
+      "type": "fz-split",
+      "settings": {
+        "collection": "kitchen"
+      }
+    },
+    "compare": {
+      "type": "fz-compare",
+      "settings": {
+        "collection": "tech"
+      }
+    },
+    "spots": {
+      "type": "fz-spots",
+      "settings": {
+        "collection": "home"
+      }
+    },
+    "tilt": {
+      "type": "fz-tilt",
+      "settings": {
+        "collection": "kids"
+      }
+    },
+    "curtain": {
+      "type": "fz-curtain",
+      "settings": {
+        "collection": "fashion"
+      }
+    },
+    "list": {
+      "type": "fz-list",
+      "settings": {
+        "collection": "tech"
+      }
+    },
+    "mosaic": {
+      "type": "fz-mosaic",
+      "settings": {
+        "collection": "beauty"
+      }
+    },
+    "mask": {
+      "type": "fz-mask",
+      "settings": {
+        "collection": "home"
+      }
+    },
+    "flip": {
+      "type": "fz-flip",
+      "settings": {
+        "collection": "kitchen"
+      }
+    },
+    "flow": {
+      "type": "fz-flow",
+      "settings": {
+        "collection": "fashion"
+      }
+    },
+    "collage": {
+      "type": "fz-collage",
+      "settings": {
+        "collection": "kids"
+      }
+    },
+    "show": {
+      "type": "fz-show",
+      "settings": {
+        "collection": "home"
+      }
+    },
+    "steps": {
+      "type": "fz-steps",
+      "settings": {
+        "collection": "all"
+      }
+    },
+    "faq": {
+      "type": "fc-faq",
+      "settings": {}
+    },
+    "news": {
+      "type": "fc-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "tiles",
+    "week",
+    "grow",
+    "story",
+    "drift",
+    "front",
+    "track",
+    "deck",
+    "new",
+    "split",
+    "compare",
+    "spots",
+    "tilt",
+    "curtain",
+    "list",
+    "mosaic",
+    "mask",
+    "flip",
+    "flow",
+    "collage",
+    "show",
+    "steps",
+    "faq",
+    "news"
+  ]
+}

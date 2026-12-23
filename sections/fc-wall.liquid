@@ -1,0 +1,10 @@
+{% assign k = 'fc.' | append: section.settings.key %}
+<div class="fc"><div class="fc-w">
+  <span class="fc-k">{{ k | append: '_kicker' | t }}</span><h2>{{ k | append: '_title' | t }}</h2>
+  {% if section.blocks.size > 0 %}<div class="fc-grid">{% for b in section.blocks %}
+    <figure class="fc-card" style="margin:0" {{ b.shopify_attributes }}>{% if b.settings.image %}<div class="fc-ph">{{ b.settings.image | image_url: width: 600 | image_tag: loading: 'lazy' }}</div>{% endif %}<blockquote style="margin:0">{{ b.settings.quote }}</blockquote><figcaption class="fc-k">{{ b.settings.name }}</figcaption></figure>
+  {% endfor %}</div>{% else %}<div class="fc-note">{{ k | append: '_empty' | t }}</div>{% endif %}
+</div></div>
+{% schema %}
+{"name":"Reviews and photos","settings":[{"type":"select","id":"key","label":"Content","default":"reviews","options":[{"value":"reviews","label":"Reviews"},{"value":"photos","label":"Customer photos"}]}],"blocks":[{"type":"item","name":"Item","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"textarea","id":"quote","label":"Real customer quote"},{"type":"text","id":"name","label":"Name and city"}]}],"presets":[{"name":"Reviews and photos"}]}
+{% endschema %}

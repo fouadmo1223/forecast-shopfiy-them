@@ -1,0 +1,15 @@
+{% assign s = section.settings %}{% assign c = s.collection %}
+{% if c == blank and product %}{% assign c = product.collections.first %}{% endif %}
+{% if c == blank %}{% assign c = collections.all %}{% endif %}
+<div class="fc fz fz-pad">
+  <div class="fz-head">{% if request.page_type == 'cart' %}{% assign h = 'fzs.picks.cart' | t %}{% else %}{% assign h = 'fzs.picks.h' | t %}{% endif %}<h2 data-r>{{ s.heading | default: h }}</h2></div>
+  <div class="fzs-rail">{% for p in c.products limit: 12 %}{% unless p.id == product.id %}
+    <article class="fzs-card" data-r style="--i:{{ forloop.index0 | modulo: 4 }}">
+      <div class="fzs-ph"><a href="{{ p.url }}" aria-label="{{ p.title | escape }}">{% render 'fz-img', image: p.featured_image, alt: p.title, sizes: '(max-width: 749px) 60vw, 24vw' %}</a>{% if p.available %}<button type="button" class="fz-plus" data-fz-add="{{ p.selected_or_first_available_variant.id }}" aria-label="{{ 'fc.add' | t }}: {{ p.title | escape }}">+</button>{% endif %}</div>
+      <b>{{ p.title }}</b><span class="fzs-pr">{{ p.price | money }}</span>
+    </article>{% endunless %}{% endfor %}
+  </div>
+</div>
+{% schema %}
+{"name":"Forecast picks","settings":[{"type":"text","id":"heading","label":"Title"},{"type":"collection","id":"collection","label":"Collection"}],"presets":[{"name":"Forecast picks"}]}
+{% endschema %}

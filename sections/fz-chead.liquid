@@ -1,0 +1,14 @@
+{% if collection %}
+<div class="fc fz fzs-chead">
+  <div class="fzs-say">
+    <h1>{{ collection.title }}</h1>
+    {% assign d = 'fzs.chead.p' | t %}{% assign text = collection.description | strip_html | truncate: 180 %}<p data-r>{% if text != blank %}{{ text }}{% else %}{{ d }}{% endif %}</p>
+    <span class="fzs-chip" data-r style="--i:1">{{ 'fzs.chead.count' | t: n: collection.all_products_count }}</span>
+    <nav class="fzs-chips" data-r style="--i:2">{% for l in section.settings.menu.links %}{% if l.url contains '/collections/' %}<a href="{{ l.url }}"{% if l.object.handle == collection.handle %} aria-current="page"{% endif %}>{{ l.title }}</a>{% endif %}{% endfor %}</nav>
+  </div>
+  <div class="fzs-pics" data-r="img">{% if collection.image %}<div>{% render 'fz-img', image: collection.image, alt: '', sizes: '60vw' %}</div>{% else %}{% for p in collection.products limit: 3 %}<div>{% render 'fz-img', image: p.featured_image, alt: '', sizes: '(max-width: 749px) 60vw, 30vw' %}</div>{% endfor %}{% endif %}</div>
+</div>
+{% endif %}
+{% schema %}
+{"name":"Forecast collection top","settings":[{"type":"link_list","id":"menu","label":"Departments menu","default":"main-menu"}]}
+{% endschema %}

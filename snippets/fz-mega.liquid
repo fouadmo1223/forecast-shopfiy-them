@@ -1,0 +1,14 @@
+{% comment %} one panel per menu link that leads to a collection, plus one for the whole shop {% endcomment %}
+{% for l in links %}
+  {% if l.url == routes.all_products_collection_url %}
+    <div class="fz-mm is-all" data-path="{{ l.url }}"><div class="fz-mm-list">{% assign n = 0 %}{% for x in links %}{% assign h = x.url | split: '/' | last %}{% assign col = collections[h] %}{% if x.url contains '/collections/' and x.url != routes.all_products_collection_url and col.products.size > 0 %}<a href="{{ x.url }}" style="--j:{{ n }}"><span>{% render 'fz-img', image: col.products.first.featured_image, alt: '', sizes: '200px' %}</span>{{ x.title }}</a>{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</div></div>
+  {% elsif l.url contains '/collections/' %}
+    {% assign h = l.url | split: '/' | last %}{% assign col = collections[h] %}
+    {% if col.products.size > 0 %}
+    <div class="fz-mm" data-path="{{ l.url }}">
+      <a class="fz-mm-hero" href="{{ l.url }}">{% render 'fz-img', image: col.products.first.featured_image, alt: '', sizes: '33vw' %}<span>{{ l.title }}</span></a>
+      <div class="fz-mm-list">{% for p in col.products limit: 4 offset: 1 %}<a href="{{ p.url }}" style="--j:{{ forloop.index0 }}"><span>{% render 'fz-img', image: p.featured_image, alt: '', sizes: '200px' %}</span>{{ p.title }}<small>{{ p.price | money }}</small></a>{% endfor %}</div>
+    </div>
+    {% endif %}
+  {% endif %}
+{% endfor %}

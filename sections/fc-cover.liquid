@@ -1,0 +1,19 @@
+<div class="fc fx-cover">
+  {% if section.settings.image %}
+    <picture>{% if section.settings.mobile_image %}<source media="(max-width: 749px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }}">{% endif %}{{ section.settings.image | image_url: width: 2400 | image_tag: widths: '700,1200,2400', sizes: '100vw', alt: '' }}</picture>
+  {% else %}
+    {% assign c = collections[section.settings.collection] | default: section.settings.collection %}
+    {% for p in c.products limit: 3 %}<picture>{{ p.featured_image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '34vw', alt: '' }}</picture>{% endfor %}
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "Forecast page image",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Large image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)" },
+    { "type": "collection", "id": "collection", "label": "Fallback collection" }
+  ],
+  "presets": [{ "name": "Forecast page image" }]
+}
+{% endschema %}

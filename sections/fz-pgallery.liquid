@@ -1,0 +1,10 @@
+{% if product and product.images.size > 1 %}
+<div class="fc fz fz-pad fzs-gal">
+  <div class="fz-head">{% assign h = 'fzs.gallery.h' | t %}<h2 data-r>{{ section.settings.heading | default: h }}</h2><p data-r style="--i:1">{{ 'fzs.gallery.p' | t }}</p></div>
+  <div class="fzs-strip">{% for im in product.images %}<button type="button" class="fzs-shot" data-r="img" style="--i:{{ forloop.index0 }}" data-full="{{ im | image_url: width: 2000 }}" aria-label="{{ product.title | escape }} {{ forloop.index }}">{% render 'fz-img', image: im, alt: product.title, sizes: '(max-width: 749px) 100vw, 50vw' %}</button>{% endfor %}</div>
+  <dialog class="fzs-zoom" aria-label="{{ product.title | escape }}"><img src="{{ product.featured_image | image_url: width: 200 }}" alt=""><button type="button" class="fzs-x" aria-label="{{ 'fzs.gallery.close' | t }}">&times;</button></dialog>
+</div>
+{% endif %}
+{% schema %}
+{"name":"Forecast gallery","settings":[{"type":"text","id":"heading","label":"Title"}]}
+{% endschema %}

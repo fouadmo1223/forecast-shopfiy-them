@@ -1,0 +1,57 @@
+<div class="fc fc-dark" style="position:relative">
+  <div class="fc-ticker" aria-hidden="true"><div>
+    {% for i in (1..2) %}{% for n in (1..5) %}{% assign k = 'fc.tick.k' | append: n %}{% assign v = 'fc.tick.v' | append: n %}<span><b>{{ k | t }}</b> {{ v | t }}</span>{% endfor %}{% endfor %}
+  </div></div>
+  <div class="fc-bar">
+    <a class="fc-logo" href="{{ routes.root_url }}"><img src="{{ 'fc-mark.svg' | asset_url }}" width="38" height="38" alt=""><span>{{ shop.name }}</span></a>
+    <nav class="fc-nav">{% for l in section.settings.menu.links %}<a href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title }}</a>{% endfor %}</nav>
+    <div class="fc-tools">
+      <button type="button" class="fc-find" data-fc-open="fc-search" aria-haspopup="dialog"><span class="fc-orb">{% render 'fc-icon', name: 'radar' %}</span><span>{{ 'fc.search' | t }}</span><kbd>/</kbd></button>
+      {% if localization.available_languages.size > 1 %}
+        {% form 'localization' %}{% for l in localization.available_languages %}{% unless l.iso_code == localization.language.iso_code %}<button class="fc-chip" name="locale_code" value="{{ l.iso_code }}" lang="{{ l.iso_code }}">{{ l.endonym_name }}</button>{% endunless %}{% endfor %}{% endform %}
+      {% endif %}
+      <a class="fc-bag" href="{{ routes.cart_url }}">{% render 'fc-icon', name: 'bag' %}<b data-fc-count>{{ cart.item_count }}</b><span class="visually-hidden">{{ 'fc.bag' | t }}</span></a>
+    </div>
+  </div>
+  {% render "fz-mega", links: section.settings.menu.links %}
+</div>
+
+<dialog id="fc-search" class="fc fc-sheet fc-search" aria-label="{{ 'fc.search' | t }}" data-url="{{ routes.predictive_search_url }}.json" data-money="{{ shop.money_format | strip_html | escape }}">
+  <div class="fc-panel">
+    <form class="fc-field" action="{{ routes.search_url }}" role="search">
+      <span class="fc-orb fc-live">{% render 'fc-icon', name: 'radar' %}</span>
+      <input type="search" name="q" autocomplete="off" aria-label="{{ 'fc.search' | t }}" placeholder="{{ 'fc.find.placeholder' | t }}">
+      <button type="button" class="fc-x" data-fc-close aria-label="{{ 'fc.find.close' | t }}">{% render 'fc-icon', name: 'close' %}</button>
+    </form>
+    <div class="fc-scroll">
+      <div data-fc-idle>
+        <span class="fc-k">{{ 'fc.find.departments' | t }}</span>
+        <div class="fc-row">{% for l in section.settings.menu.links %}<a class="fc-pill" href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div>
+      </div>
+      <p class="fc-k" data-fc-status role="status" data-searching="{{ 'fc.find.searching' | t }}" data-none="{{ 'fc.find.none' | t }}" data-found="{{ 'fc.find.found' | t }}"></p>
+      <div class="fc-hits" data-fc-hits></div>
+      <a class="fc-btn" data-fc-more hidden href="{{ routes.search_url }}">{{ 'fc.find.all' | t }}</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="fc-more" class="fc fc-sheet fc-more" aria-label="{{ 'fc.menu' | t }}">
+  <div class="fc-panel">
+    <div class="fc-head"><h2>{{ 'fc.menu' | t }}</h2><button type="button" class="fc-x" data-fc-close aria-label="{{ 'fc.find.close' | t }}">{% render 'fc-icon', name: 'close' %}</button></div>
+    <div class="fc-list">{% for l in section.settings.menu.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div>
+    {% if localization.available_languages.size > 1 %}
+      {% form 'localization' %}<div class="fc-row">{% for l in localization.available_languages %}<button class="fc-chip" name="locale_code" value="{{ l.iso_code }}" lang="{{ l.iso_code }}" aria-pressed="{% if l.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}">{{ l.endonym_name }}</button>{% endfor %}</div>{% endform %}
+    {% endif %}
+  </div>
+</dialog>
+
+<nav class="fc fc-tabs" aria-label="{{ 'fc.menu' | t }}">
+  <a href="{{ routes.root_url }}"{% if template.name == 'index' %} aria-current="page"{% endif %}>{% render 'fc-icon', name: 'home' %}<span>{{ 'fc.tabs.home' | t }}</span></a>
+  <a href="{{ routes.all_products_collection_url }}"{% if template.name == 'collection' %} aria-current="page"{% endif %}>{% render 'fc-icon', name: 'grid' %}<span>{{ 'fc.tabs.shop' | t }}</span></a>
+  <button type="button" class="fc-mid" data-fc-open="fc-search"><i>{% render 'fc-icon', name: 'radar' %}</i><span>{{ 'fc.tabs.search' | t }}</span></button>
+  <a href="{{ routes.cart_url }}"{% if template.name == 'cart' %} aria-current="page"{% endif %}>{% render 'fc-icon', name: 'bag' %}<b data-fc-count>{{ cart.item_count }}</b><span>{{ 'fc.bag' | t }}</span></a>
+  <button type="button" data-fc-open="fc-more">{% render 'fc-icon', name: 'menu' %}<span>{{ 'fc.menu' | t }}</span></button>
+</nav>
+{% schema %}
+{"name":"Forecast header","settings":[{"type":"link_list","id":"menu","label":"Menu","default":"main-menu"}]}
+{% endschema %}

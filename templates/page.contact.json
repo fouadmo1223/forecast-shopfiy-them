@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "fc-contact",
+      "settings": {}
+    },
+    "cover": {
+      "type": "fc-cover",
+      "settings": {
+        "collection": "fashion"
+      }
+    }
+  },
+  "order": [
+    "cover",
+    "main"
+  ]
+}

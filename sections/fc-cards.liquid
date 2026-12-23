@@ -1,0 +1,16 @@
+{% assign s = section.settings %}{% assign k = 'fc.' | append: s.key %}
+<div class="fc{% if s.dark %} fc-dark{% endif %}"><div class="fc-w">
+  <span class="fc-k">{{ k | append: '_kicker' | t }}</span><h2>{{ k | append: '_title' | t }}</h2>
+  <div class="fc-grid">
+    {% for b in section.blocks %}{% assign bk = k | append: forloop.index %}
+      <div class="fc-card" {{ b.shopify_attributes }}>
+        {% if b.settings.image %}<div class="fc-ph">{{ b.settings.image | image_url: width: 600 | image_tag: loading: 'lazy' }}</div>{% endif %}
+        <h3>{% if b.settings.title != blank %}{{ b.settings.title }}{% else %}{{ bk | append: '_t' | t }}{% endif %}</h3>
+        <p>{% if b.settings.text != blank %}{{ b.settings.text }}{% else %}{{ bk | append: '_d' | t }}{% endif %}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div></div>
+{% schema %}
+{"name":"Forecast cards","settings":[{"type":"select","id":"key","label":"Content","default":"promise","options":[{"value":"promise","label":"Promises"},{"value":"rewards","label":"Rewards"},{"value":"track","label":"Delivery stages"},{"value":"pickup","label":"Pickup stations"},{"value":"journal","label":"Articles"}]},{"type":"checkbox","id":"dark","label":"Dark background","default":false}],"max_blocks":3,"blocks":[{"type":"card","name":"Card","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"title","label":"Title"},{"type":"textarea","id":"text","label":"Text"}]}],"presets":[{"name":"Forecast cards","blocks":[{"type":"card"},{"type":"card"},{"type":"card"}]}]}
+{% endschema %}

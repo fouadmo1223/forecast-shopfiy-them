@@ -1,0 +1,16 @@
+{% assign c = section.settings.collection %}
+{% assign k = 'fc.' | append: section.settings.key %}{% assign hk = k | append: '_title' %}
+<div class="fc fz fz-pad">
+  <div class="fz-head"><h2 data-r>{{ hk | t }}</h2>{% if c %}<p data-r style="--i:1"><a class="fz-btn fz-line" href="{{ c.url }}">{{ 'fc.all' | t }}</a></p>{% endif %}</div>
+  <div class="fz-bento">
+    {% for p in c.products limit: section.settings.limit %}
+    <article class="fz-item" data-r style="--i:{{ forloop.index0 }}">
+      <a href="{{ p.url }}" aria-label="{{ p.title | escape }}">{% render 'fz-img', image: p.featured_image, alt: p.title, sizes: '(max-width: 749px) 50vw, 40vw' %}{% if p.images[1] %}{{ p.images[1] | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'fx-alt', alt: '' }}{% endif %}</a>
+      <div class="fz-tab"><div><b>{{ p.title }}</b><span>{{ p.price | money }}</span></div>{% if p.available %}<button type="button" class="fz-plus" data-fz-add="{{ p.selected_or_first_available_variant.id }}" aria-label="{{ 'fc.add' | t }}: {{ p.title | escape }}">+</button>{% endif %}</div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{"name":"Forecast products","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"select","id":"key","label":"Style","default":"new","options":[{"value":"week","label":"Five-day pick"},{"value":"new","label":"New arrivals"},{"value":"rising","label":"Rising fastest"},{"value":"jet","label":"Recommended"}]},{"type":"range","id":"limit","label":"Products","min":2,"max":10,"step":1,"default":5},{"type":"checkbox","id":"dark","label":"Dark background","default":false}],"presets":[{"name":"Forecast products"}]}
+{% endschema %}

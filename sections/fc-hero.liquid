@@ -1,0 +1,32 @@
+{% assign d_title = 'fc.hero.title' | t %}{% assign d_text = 'fc.hero.text' | t %}{% assign d_shop = 'fc.hero.shop' | t %}
+{% assign s = section.settings %}
+{% assign c = collections[s.collection] | default: s.collection %}
+{% assign img = s.image | default: c.image | default: c.products.first.featured_image | default: collections.all.products.first.featured_image %}
+<div class="fc fx-hero">
+  <div class="fx-hero-media">
+    <picture>
+      {% if s.mobile_image %}<source media="(max-width: 749px)" srcset="{{ s.mobile_image | image_url: width: 1000 }}">{% endif %}
+      {% if img %}{{ img | image_url: width: 2800 | image_tag: widths: '800,1400,2000,2800', sizes: '100vw', alt: img.alt, fetchpriority: 'high' }}{% else %}{{ 'collection-1' | placeholder_svg_tag }}{% endif %}
+    </picture>
+  </div>
+  <div class="fx-hero-copy">
+    <h1>{{ s.heading | default: d_title }}</h1>
+    <p>{{ s.text | default: d_text }}</p>
+    <div class="fc-row"><a class="fc-btn fx-light fx-cta" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button | default: d_shop }}<span aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Forecast hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image (full width)" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)" },
+    { "type": "collection", "id": "collection", "label": "Fallback image from collection" },
+    { "type": "text", "id": "heading", "label": "Title" },
+    { "type": "textarea", "id": "text", "label": "Description" },
+    { "type": "text", "id": "button", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Forecast hero" }]
+}
+{% endschema %}

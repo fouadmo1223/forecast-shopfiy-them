@@ -1,0 +1,16 @@
+{% assign s = section.settings %}{% assign img = s.image | default: collections.fashion.products[2].featured_image %}
+<div class="fc fz fz-banner is-flip fz-news" data-p>
+  <picture class="fz-bg">{% render 'fz-img', image: img, alt: '', sizes: '100vw' %}</picture>
+  <div class="fz-glass">
+    <h2 data-r>{{ 'fc.news.title' | t }}</h2><p data-r style="--i:1">{{ 'fc.news.text' | t }}</p>
+    {% form 'customer', id: 'fc-news' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {% if form.posted_successfully? %}<p role="status">{{ 'fc.news.done' | t }}</p>{% else %}
+      <div class="fz-acts" data-r style="--i:2"><input class="fz-mail" type="email" name="contact[email]" required aria-label="{{ 'fc.news.email' | t }}" placeholder="you@email.com"><button class="fz-btn" type="submit">{{ 'fc.news.cta' | t }}</button></div>{% endif %}
+      {{ form.errors | default_errors }}
+    {% endform %}
+  </div>
+</div>
+{% schema %}
+{"name":"Forecast newsletter","settings":[{"type":"image_picker","id":"image","label":"Background image"}],"presets":[{"name":"Forecast newsletter"}]}
+{% endschema %}

@@ -1,0 +1,11 @@
+{% assign c = section.settings.collection %}
+<div class="fc fc-dark"><div class="fc-w">
+  <span class="fc-k">{{ 'fc.room.kicker' | t }}</span><h2>{{ 'fc.room.title' | t }}</h2>
+  <div class="fc-grid">{% assign ids = '' %}{% assign total = 0 %}
+    {% for product in c.products limit: 3 %}{% assign v = product.selected_or_first_available_variant %}{% if v.available %}{% assign ids = ids | append: v.id | append: ',' %}{% assign total = total | plus: v.price %}{% endif %}{% render 'fc-card', product: product %}{% endfor %}
+  </div>
+  {% if total > 0 %}<p style="margin-top:24px"><button class="fc-btn" type="button" data-fc-addall="{{ ids }}">{{ 'fc.room.all' | t }} · {{ total | money }}</button></p>{% endif %}
+</div></div>
+{% schema %}
+{"name":"Shop the room","settings":[{"type":"collection","id":"collection","label":"Collection"}],"presets":[{"name":"Shop the room"}]}
+{% endschema %}

@@ -1,0 +1,17 @@
+{% assign s = section.settings %}
+{% assign c = collections[s.collection] | default: s.collection %}
+{% assign img = s.image | default: c.image | default: c.products.first.featured_image %}
+{% assign k = s.key | default: 'front' %}{% assign hk = 'fc.' | append: k | append: '_title' %}{% assign pk = 'fc.' | append: k | append: '_text' %}
+<div class="fc fz fz-banner{% if s.dark %} is-flip{% endif %}" data-p>
+  <picture class="fz-bg">{% if s.mobile_image %}<source media="(max-width: 749px)" srcset="{{ s.mobile_image | image_url: width: 1000 }}">{% endif %}{% render 'fz-img', image: img, alt: c.title, sizes: '100vw' %}</picture>
+  <div class="fz-glass">
+    <h2 data-r>{{ hk | t }}</h2>
+    <p data-r style="--i:1">{{ pk | t }}</p>
+    <div class="fz-thumbs" data-r style="--i:2">{% for p in c.products limit: 3 offset: 1 %}<a href="{{ p.url }}" style="--j:{{ forloop.index0 }}" aria-label="{{ p.title | escape }}">{% render 'fz-img', image: p.featured_image, alt: p.title, sizes: '110px' %}</a>{% endfor %}</div>
+    <a data-r style="--i:3" class="fz-btn" href="{{ c.url | default: routes.all_products_collection_url }}">{% assign ck = 'fc.' | append: k | append: '_cta' %}{{ ck | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{"name":"Forecast banner","settings":[{"type":"text","id":"key","label":"Text set","default":"front"},{"type":"collection","id":"collection","label":"Collection"},{"type":"image_picker","id":"image","label":"Large image"},{"type":"image_picker","id":"mobile_image","label":"Mobile image"},{"type":"checkbox","id":"dark","label":"Dark card on the other side","default":false}],"presets":[{"name":"Forecast banner"}]}
+{% endschema %}

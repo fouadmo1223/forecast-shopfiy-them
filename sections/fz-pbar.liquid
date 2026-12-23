@@ -1,0 +1,11 @@
+{% if product %}{% assign v = product.selected_or_first_available_variant %}
+<div class="fc fzs-bar" data-fzs-bar data-fzs-handle="{{ product.handle }}">
+  {% if product.featured_image %}{{ product.featured_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}{% endif %}
+  <div class="fzs-t"><b>{{ product.title }}</b><span data-fzs-price>{{ v.price | money }}</span></div>
+  {% if product.variants.size > 1 %}<div class="fzs-dd"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="{{ 'fzs.bar.option' | t }}">{{ v.title }}</button><ul role="listbox" hidden>{% for x in product.variants %}<li><button type="button" role="option" aria-selected="{% if x.id == v.id %}true{% else %}false{% endif %}" data-id="{{ x.id }}" data-price="{{ x.price | money }}" {% unless x.available %}disabled{% endunless %}>{{ x.title }}</button></li>{% endfor %}</ul></div>{% endif %}
+  <div class="fzs-qty"><button type="button" data-q="-1" aria-label="{{ 'fzs.bar.less' | t }}">&minus;</button><output>1</output><button type="button" data-q="1" aria-label="{{ 'fzs.bar.more' | t }}">+</button></div>
+  <button type="button" class="fz-btn" data-fzs-buy data-id="{{ v.id }}" {% unless product.available %}disabled{% endunless %}>{% if product.available %}{{ 'fc.add' | t }}{% else %}{{ 'fc.soldout' | t }}{% endif %}</button>
+</div>{% endif %}
+{% schema %}
+{"name":"Forecast buy bar","settings":[]}
+{% endschema %}
