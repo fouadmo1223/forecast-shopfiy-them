@@ -1,4 +1,4 @@
-.fc-cur.snap .fc-box{display:none!important}
+.fc-cur .fc-box{display:none!important}
 @media(min-width:861px){.fc .fc-nav .fc-block{bottom:5px}}
 body:has(.fzs-bar.is-on) .fz-toast{bottom:108px}
 @media(max-width:749px){body:has(.fzs-bar.is-on) .fz-toast{bottom:232px}}
