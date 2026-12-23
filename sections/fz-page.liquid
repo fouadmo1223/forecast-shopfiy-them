@@ -23,7 +23,7 @@
   {%- assign w = title | split: ' ' -%}
   <div class="fc fz fzp fzp-words" data-p><h2 style="--n:{{ w.size }}">{% for x in w %}<span style="--k:{{ forloop.index0 }}">{{ x }}</span> {% endfor %}</h2><p data-r>{{ text }}</p></div>
 {%- when 'count' -%}
-  {%- assign depts = 0 -%}{%- for l in linklists['forecast-menu'].links -%}{%- if l.type == 'collection_link' -%}{%- assign depts = depts | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign depts = 0 -%}{%- for l in linklists['forecast-menu'].links -%}{%- if l.url contains '/collections/' -%}{%- unless l.url contains '/collections/all' -%}{%- assign depts = depts | plus: 1 -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
   <div class="fc fz fzp fzp-tint fzp-count"><h2 data-r>{{ title }}</h2><p data-r>{{ text }}</p><ul>
     {%- for i in (1..3) -%}{%- case i -%}{%- when 1 -%}{%- assign n = collections.all.all_products_count -%}{%- when 2 -%}{%- assign n = depts -%}{%- else -%}{%- assign n = 2 -%}{%- endcase -%}{%- assign key = k | append: 'i' | append: i | append: 't' -%}<li data-r style="--i:{{ i }}"><b data-count="{{ n }}">{{ n }}</b>{{ key | t }}</li>{%- endfor -%}
   </ul></div>

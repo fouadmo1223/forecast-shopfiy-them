@@ -1,7 +1,7 @@
-{% assign total = 0 %}{% for l in section.settings.menu.links %}{% if l.type == 'collection_link' and l.object.handle != collection.handle %}{% assign total = total | plus: 1 %}{% endif %}{% endfor %}
+{% assign total = 0 %}{% for l in section.settings.menu.links %}{% assign ch = l.url | split: '/collections/' | last %}{% if l.url contains '/collections/' and ch != 'all' and ch != collection.handle %}{% assign total = total | plus: 1 %}{% endif %}{% endfor %}
 {% if total > 0 %}<div class="fc fz fz-pad">
   <div class="fz-head">{% assign h = 'fzs.depts.h' | t %}<h2 data-r>{{ section.settings.heading | default: h }}</h2></div>
-  <div class="fz-tiles">{% assign n = 0 %}{% for l in section.settings.menu.links %}{% if l.type == 'collection_link' and l.object.handle != collection.handle %}{% if n < 5 %}{% assign n = n | plus: 1 %}<a href="{{ l.url }}" data-r="img" style="--i:{{ n }}">{% assign img = l.object.image | default: l.object.products.first.featured_image %}{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 749px) 50vw, 25vw' %}<span><b>{{ l.title }}</b></span></a>{% endif %}{% endif %}{% endfor %}</div>
+  <div class="fz-tiles">{% assign n = 0 %}{% for l in section.settings.menu.links %}{% assign ch = l.url | split: '/collections/' | last %}{% if l.url contains '/collections/' and ch != 'all' and ch != collection.handle %}{% if n < 5 %}{% assign n = n | plus: 1 %}<a href="{{ l.url }}" data-r="img" style="--i:{{ n }}">{% assign img = collections[ch].image | default: collections[ch].products.first.featured_image %}{% render 'fz-img', image: img, alt: '', sizes: '(max-width: 749px) 50vw, 25vw' %}<span><b>{{ l.title }}</b></span></a>{% endif %}{% endif %}{% endfor %}</div>
 </div>
 {% endif %}
 {% schema %}

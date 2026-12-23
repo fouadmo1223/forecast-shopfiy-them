@@ -2,7 +2,7 @@
 {%- assign h = 'fzf.h' | t -%}
 <div class="fc fzf">
   <div class="fzf-top"><h2>{{ s.heading | default: h }}</h2><p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:0"><a class="fzp-btn" href="{{ routes.all_products_collection_url }}">{{ 'fzp.shop' | t }}</a><a class="fzp-btn" style="background:#ffffff1f" href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">{{ 'fzf.contact' | t }}</a></p></div>
-  <div class="fzf-tiles">{% assign n = 0 %}{% for l in s.menu.links %}{% if l.type == 'collection_link' and n < 4 %}{% assign img = l.object.image | default: l.object.products.first.featured_image %}{% if img %}{% assign n = n | plus: 1 %}<a href="{{ l.url }}">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}<span>{{ l.title }}</span></a>{% endif %}{% endif %}{% endfor %}</div>
+  <div class="fzf-tiles">{% assign n = 0 %}{% for l in s.menu.links %}{% assign ch = l.url | split: '/collections/' | last %}{% if l.url contains '/collections/' and ch != 'all' and n < 4 %}{% assign img = collections[ch].image | default: collections[ch].products.first.featured_image %}{% if img %}{% assign n = n | plus: 1 %}<a href="{{ l.url }}">{{ img | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}<span>{{ l.title }}</span></a>{% endif %}{% endif %}{% endfor %}</div>
   <div class="fzf-cols">
     <div><h3>{{ shop.name }}</h3><p>{{ 'fc.footer.about' | t }}</p><p>{{ 'fc.footer.pay' | t }}</p></div>
     <nav><h3>{{ 'fzf.pages' | t }}</h3><ul>{% for l in s.menu.links %}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{% endfor %}</ul></nav>
